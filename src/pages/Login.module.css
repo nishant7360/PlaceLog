@@ -1,26 +1,141 @@
 .login {
-  margin: 2.5rem;
+  margin: 2rem 2rem 0;
   padding: 2.5rem 5rem;
-  background-color: var(--color-dark--1);
+  background-image:
+    linear-gradient(135deg, rgba(36, 42, 46, 0.5), rgba(15, 23, 42, 0.7)),
+    url("https://images.pexels.com/photos/18387847/pexels-photo-18387847.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   min-height: calc(100vh - 5rem);
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Subtle animated gradient overlay */
+.login::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(59, 130, 246, 0.08),
+    rgba(96, 165, 250, 0.08),
+    rgba(147, 197, 253, 0.08)
+  );
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .form {
-  background-color: var(--color-dark--2);
-  border-radius: 7px;
-  padding: 2rem 3rem;
+  background: rgba(30, 41, 59, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 3.5rem 5rem;
   width: 100%;
+  max-width: 56rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-
-  /* Different from other form */
-  width: 48rem;
+  gap: 2.25rem;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  animation: slideUp 0.8s ease-out;
   margin: 8rem auto;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .row {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.625rem;
+}
+
+.row label {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.row input {
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.5);
+  color: white;
+  font-size: 1.05rem;
+  transition: all 0.3s ease;
+}
+
+.row input:focus {
+  outline: none;
+  border-color: rgba(59, 130, 246, 0.5);
+  background: rgba(15, 23, 42, 0.7);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.row input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .login {
+    margin: 1rem 1rem 0;
+    padding: 2rem 1.5rem;
+    border-radius: 1rem;
+  }
+
+  .form {
+    padding: 2rem 1.5rem;
+    border-radius: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .row input {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+  }
 }
